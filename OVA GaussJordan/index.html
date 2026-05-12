@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>OVA: Método de Gauss-Jordan</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+
+  <link rel="stylesheet" href="style.css"/>
+
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+
+<body class="bg-slate-50">
+
+<div class="flex min-h-screen">
+
+  <!-- SIDEBAR -->
+  <aside class="w-64 bg-white shadow-lg flex-shrink-0 hidden md:flex md:flex-col">
+
+    <div class="p-4">
+      <div class="w-[150px] h-[150px] p-2 mx-auto flex items-center justify-center bg-white rounded-full shadow-lg border-2 border-green-500">
+        <img src="img/logo.webp" class="w-5/6 h-5/6 object-contain"/>
+      </div>
+    </div>
+
+    <nav class="mt-6 flex-1">
+
+      <a href="#" class="sidebar-link active flex items-center py-3 px-6 font-medium text-slate-700" data-target="introduccion">
+        <span class="mr-3 text-xl">🚀</span> Introducción
+      </a>
+
+      <a href="#" class="sidebar-link flex items-center py-3 px-6 font-medium text-slate-700" data-target="objetivos">
+        <span class="mr-3 text-xl">🎯</span> Objetivos
+      </a>
+
+      <a href="#" class="sidebar-link flex items-center py-3 px-6 font-medium text-slate-700" data-target="contenido">
+        <span class="mr-3 text-xl">📚</span> Contenido
+      </a>
+
+      <a href="#" class="sidebar-link flex items-center py-3 px-6 font-medium text-slate-700" data-target="actividades">
+        <span class="mr-3 text-xl">✍️</span> Actividades
+      </a>
+
+      <a href="#" class="sidebar-link flex items-center py-3 px-6 font-medium text-slate-700" data-target="evaluacion">
+        <span class="mr-3 text-xl">✔️</span> Evaluación
+      </a>
+
+      <a href="#" class="sidebar-link flex items-center py-3 px-6 font-medium text-slate-700" data-target="recursos">
+        <span class="mr-3 text-xl">📖</span> Recursos
+      </a>
+
+      <a href="#" class="sidebar-link flex items-center py-3 px-6 font-medium text-slate-700" data-target="bibliografia">
+        <span class="mr-3 text-xl">📚</span> Bibliografía
+      </a>
+
+    </nav>
+  </aside>
+
+  <!-- CONTENIDO -->
+  <main class="flex-1 p-6 md:p-10">
+
+    <!-- INTRO -->
+    <div id="introduccion" class="content-pane active">
+      <h2 class="text-3xl font-bold text-green-800 mb-6">
+        Método de Gauss-Jordan
+      </h2>
+
+      <div id="intro-contenido"></div>
+      <div id="intro-destacado" class="mt-6"></div>
+      <div id="intro-video" class="mt-8"></div>
+    </div>
+
+    <!-- OBJETIVOS -->
+    <div id="objetivos" class="content-pane">
+      <h2 class="text-3xl font-bold text-green-800 mb-6">
+        Objetivos de aprendizaje
+      </h2>
+
+      <ul id="lista-objetivos"></ul>
+    </div>
+
+    <!-- CONTENIDO -->
+    <div id="contenido" class="content-pane">
+      <h2 class="text-3xl font-bold text-green-800 mb-6"></h2>
+
+      <div class="bg-white rounded-2xl shadow-lg overflow-hidden border-l-4 border-green-500">
+        <iframe
+          src="https://view.genially.com/69e0fa10cb4694bac32bb50a"
+          class="w-full"
+          style="min-height: 750px; border: none;"
+          allowfullscreen>
+        </iframe>
+      </div>
+    </div>
+
+    <!-- ACTIVIDADES -->
+    <div id="actividades" class="content-pane">
+      <h2 class="text-3xl font-bold text-green-800 mb-6">
+        Actividades prácticas
+      </h2>
+
+      <div id="activities-container"></div>
+      <div id="gauss-simulator"></div>
+    </div>
+
+    <!-- EVALUACIÓN -->
+    <div id="evaluacion" class="content-pane">
+      <h2 class="text-3xl font-bold text-green-800 mb-6">
+        Evaluación
+      </h2>
+
+      <div id="quiz-container"></div>
+      <button id="submit-quiz-btn" class="mt-6 bg-green-600 text-white px-6 py-2 rounded-lg">
+        Finalizar evaluación
+      </button>
+      <div id="quiz-result"></div>
+    </div>
+
+    <!-- RECURSOS -->
+    <div id="recursos" class="content-pane">
+      <h2 class="text-3xl font-bold text-green-800 mb-6">
+        Recursos para profundizar
+      </h2>
+      <p>Para ampliar tu conocimiento, te recomendamos explorar los siguientes recursos complementarios.</p>
+
+      <ul id="lista-recursos"></ul>
+    </div>
+
+    <!-- BIBLIOGRAFÍA -->
+    <div id="bibliografia" class="content-pane">
+      <h2 class="text-3xl font-bold text-green-800 mb-6">
+        Bibliografía
+      </h2>
+
+      <div id="lista-bibliografia"></div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="mt-12 pt-6 border-t text-center">
+      <p>Creado por:</p>
+      <p class="font-bold text-green-800">
+        Centro de Innovación en TIC CINTIA
+      </p>
+      <p class="text-sm">Universidad de Córdoba</p>
+    </footer>
+
+  </main>
+</div>
+
+<!-- MODAL -->
+<div id="imageModal" class="image-modal">
+  <div class="modal-content">
+    <img id="modalImage"/>
+    <button id="closeModal">&times;</button>
+  </div>
+</div>
+
+<!-- SOLO LOS JS NECESARIOS -->
+<script src="js/navigation.js"></script>
+<script src="js/intro.js"></script>
+<script src="js/objectives.js"></script>
+<script src="js/activities.js"></script>
+<script src="js/quiz.js"></script>
+<script src="js/resources.js"></script>
+<script src="js/references.js"></script>
+
+</body>
+</html>
